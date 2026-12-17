@@ -4,7 +4,7 @@ import { RevealSection } from "@/components/motion/RevealSection";
 import Link from "next/link";
 import * as LucideIcons from "lucide-react";
 
-const { Hammer, Ruler, PenTool, Sparkles, Check } = LucideIcons;
+const { Ruler, PenTool, Sparkles, Check } = LucideIcons;
 
 const serviceDetails = [
   {

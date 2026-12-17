@@ -18,6 +18,12 @@ body {
   background: var(--background);
 }
 
+::selection { background: #d4a373; color: #fff; }
+html { scroll-behavior: smooth; }
+
+.eyebrow { @apply uppercase tracking-[0.28em] text-[10px] font-semibold text-accent; }
+.grain { background-image: radial-gradient(rgba(44,44,44,.11) .7px, transparent .7px); background-size: 7px 7px; }
+
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif;

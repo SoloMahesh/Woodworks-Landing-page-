@@ -1,8 +1,9 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import * as LucideIcons from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 
-const { Instagram, Facebook, Mail, Phone, MapPin } = LucideIcons;
 
 export const Footer = () => {
   return (
@@ -31,6 +32,7 @@ export const Footer = () => {
             <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
             <li><Link href="/projects" className="hover:text-accent transition-colors">Projects</Link></li>
             <li><Link href="/services" className="hover:text-accent transition-colors">Services</Link></li>
+            <li><Link href="/process" className="hover:text-accent transition-colors">Our Process</Link></li>
             <li><Link href="/about" className="hover:text-accent transition-colors">About Us</Link></li>
           </ul>
         </div>
@@ -58,9 +60,9 @@ export const Footer = () => {
           <p className="text-xs font-light mb-6 leading-relaxed">
             Subscribe to receive inspiration and updates from our workshop.
           </p>
-          <form className="flex space-x-2">
+          <form className="flex space-x-2" onSubmit={(event) => event.preventDefault()}>
             <input 
-              type="email" 
+              type="email" required aria-label="Email address"
               placeholder="Email" 
               className="bg-transparent border-b border-surface/20 py-2 text-sm focus:outline-none focus:border-accent w-full"
             />

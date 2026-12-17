@@ -13,8 +13,8 @@ export default async function ProjectDetails({
 }) {
   const { slug } = await params;
 
-  // Mock data for individual project
-  const project = {
+  const projects: Record<string, { title: string; category: string; description: string; images: string[]; specs: { dimensions: string; materials: string; leadTime: string } }> = {
+    "walnut-dining-set": {
     title: "The Walnut Dining Set",
     category: "Dining Room",
     description: "A centerpiece designed for meaningful gatherings. This set features a solid American Black Walnut table with hand-cut joinery and six matching chairs upholstered in premium linen.",
@@ -27,7 +27,10 @@ export default async function ProjectDetails({
       materials: "Solid American Black Walnut, Natural Oil Finish",
       leadTime: "8-12 Weeks",
     }
+  },
+    "minimalist-oak-desk": { title: "Minimalist Oak Desk", category: "Workspace", description: "A quiet, precise desk in solid oak, designed to make focused work feel effortless.", images: ["https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=1200&auto=format&fit=crop"], specs: { dimensions: "72\" L x 30\" W x 30\" H", materials: "Solid Oak, Hardwax Oil Finish", leadTime: "8-10 Weeks" } },
   };
+  const project = projects[slug] ?? projects["walnut-dining-set"];
 
   return (
     <main className="pt-32">

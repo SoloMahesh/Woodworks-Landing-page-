@@ -3,9 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/layout/Hero";
 import { RevealSection } from "@/components/motion/RevealSection";
 import Link from "next/link";
-import * as LucideIcons from "lucide-react";
-
-const { Hammer, Ruler, PenTool, Sparkles } = LucideIcons;
+import { ArrowRight, Hammer, Leaf, PenTool, Ruler, ShieldCheck, Sparkles } from "lucide-react";
 
 const services = [
   {
@@ -57,6 +55,21 @@ export default function Home() {
       <Navbar />
       <Hero />
 
+      <section className="bg-primary text-surface px-6 py-7">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-5 text-center sm:text-left">
+          <p className="text-xs uppercase tracking-[.18em]"><ShieldCheck className="inline mr-2 text-accent" size={15}/>Made for generations</p>
+          <p className="text-xs uppercase tracking-[.18em]"><Leaf className="inline mr-2 text-accent" size={15}/>Responsible timber</p>
+          <p className="text-xs uppercase tracking-[.18em]"><PenTool className="inline mr-2 text-accent" size={15}/>Designed around you</p>
+        </div>
+      </section>
+
+      <RevealSection className="px-6 py-24 md:py-32 bg-surface">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-[.8fr_1.2fr] gap-12 items-end">
+          <p className="eyebrow">The Woodwork difference</p>
+          <div><h2 className="text-4xl md:text-6xl font-serif leading-tight">Objects with presence. <em className="text-accent">Built for real life.</em></h2><p className="mt-7 max-w-2xl text-primary/70 leading-relaxed">We pair the quiet precision of traditional joinery with a modern eye for proportion. The result is furniture that belongs to your home from the first day—and becomes part of its story over time.</p><Link href="/process" className="mt-9 inline-flex items-center gap-3 border-b border-primary pb-2 text-xs uppercase tracking-widest font-semibold hover:text-accent hover:border-accent">See how we work <ArrowRight size={15}/></Link></div>
+        </div>
+      </RevealSection>
+
       {/* Services Section */}
       <RevealSection className="py-24 px-6 bg-surface">
         <div className="max-w-7xl mx-auto">
@@ -78,6 +91,10 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </RevealSection>
+
+      <RevealSection className="px-6 py-24 bg-surface-dark/40">
+        <div className="max-w-7xl mx-auto"><div className="flex flex-col md:flex-row justify-between gap-8 mb-14"><div><p className="eyebrow">Commissioned with confidence</p><h2 className="mt-4 text-4xl md:text-5xl font-serif">A clearer way to create custom.</h2></div><p className="max-w-sm text-sm text-primary/70 leading-relaxed">A bespoke piece should feel exciting—not opaque. We make the path, the materials, and the decisions easy to understand.</p></div><div className="grid md:grid-cols-3 gap-px bg-primary/10 border border-primary/10">{[["01","Consultation","We listen first: your space, rituals, references, and practical needs."],["02","Material direction","Choose timber, finish, proportions, and the details that make it yours."],["03","Craft & delivery","Receive progress updates, then a carefully installed piece made to endure."]].map(([n,t,d]) => <div key={n} className="bg-surface p-8 md:p-10"><span className="font-serif text-2xl text-accent">{n}</span><h3 className="mt-10 text-2xl font-serif">{t}</h3><p className="mt-4 text-sm text-primary/70 leading-relaxed">{d}</p></div>)}</div></div>
       </RevealSection>
 
       {/* Featured Projects */}
@@ -111,6 +128,10 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </RevealSection>
+
+      <RevealSection className="px-6 py-24 bg-white">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center"><div className="relative aspect-[5/4] overflow-hidden"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1200&auto=format&fit=crop" alt="Warm, considered living space with natural timber furniture" className="h-full w-full object-cover"/><div className="absolute bottom-0 right-0 bg-surface p-6 md:p-8 max-w-[15rem]"><p className="text-xs uppercase tracking-widest text-accent">Private residence</p><p className="mt-2 font-serif text-xl">A home shaped around slow mornings.</p></div></div><blockquote className="lg:pl-12"><p className="eyebrow">From our clients</p><p className="mt-6 text-3xl md:text-4xl font-serif leading-snug">“The finished piece has the calm confidence we hoped for. It makes the entire room feel more like us.”</p><footer className="mt-7 text-xs uppercase tracking-widest text-primary/60">— Private client, custom dining table</footer></blockquote></div>
       </RevealSection>
 
       {/* Craftsmanship / About Snippet */}

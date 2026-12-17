@@ -4,15 +4,14 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import * as LucideIcons from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const { Menu, X } = LucideIcons;
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Projects", href: "/projects" },
   { name: "Services", href: "/services" },
+  { name: "Process", href: "/process" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];

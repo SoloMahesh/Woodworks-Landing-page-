@@ -3,11 +3,17 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { RevealSection } from "@/components/motion/RevealSection";
-import * as LucideIcons from "lucide-react";
-
-const { Mail, Phone, MapPin, Send } = LucideIcons;
+import { CheckCircle2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { useState } from "react";
 
 export default function ContactPage() {
+  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitInquiry = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    window.setTimeout(() => { setSubmitted(true); setIsSubmitting(false); }, 500);
+  };
   return (
     <main className="pt-32">
       <Navbar />
@@ -61,15 +67,15 @@ export default function ContactPage() {
             {/* Form */}
             <div className="bg-white p-8 md:p-12 shadow-sm border border-primary/5">
               <h3 className="text-2xl font-serif mb-8">Inquiry Form</h3>
-              <form className="space-y-6">
+              {submitted ? <div className="py-16 text-center"><CheckCircle2 className="mx-auto text-accent" size={42}/><h4 className="mt-6 text-3xl font-serif">Thank you for reaching out.</h4><p className="mt-4 text-sm text-primary/70">Your project brief has been received. We&apos;ll be in touch shortly.</p><button type="button" onClick={() => setSubmitted(false)} className="mt-8 text-xs uppercase tracking-widest border-b border-primary pb-2">Send another inquiry</button></div> : <form className="space-y-6" onSubmit={submitInquiry}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest font-semibold text-primary/60">Full Name</label>
-                    <input type="text" className="w-full bg-surface py-4 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all" placeholder="John Doe" />
+                    <input required name="name" autoComplete="name" type="text" className="w-full bg-surface py-4 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all" placeholder="Your name" />
                   </div>
                   <div className="space-y-2">
                     <label className="text-[10px] uppercase tracking-widest font-semibold text-primary/60">Email Address</label>
-                    <input type="email" className="w-full bg-surface py-4 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all" placeholder="john@example.com" />
+                    <input required name="email" autoComplete="email" type="email" className="w-full bg-surface py-4 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all" placeholder="you@example.com" />
                   </div>
                 </div>
 
@@ -85,14 +91,14 @@ export default function ContactPage() {
 
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest font-semibold text-primary/60">Message</label>
-                  <textarea rows={6} className="w-full bg-surface py-4 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all resize-none" placeholder="Tell us about your project..."></textarea>
+                  <textarea required name="message" rows={6} className="w-full bg-surface py-4 px-4 text-sm focus:outline-none focus:ring-1 focus:ring-accent/30 transition-all resize-none" placeholder="Tell us about your space, ideal timing, and the piece you have in mind."></textarea>
                 </div>
 
-                <button className="w-full bg-primary text-surface py-5 text-xs uppercase tracking-[0.2em] font-bold hover:bg-accent transition-all flex items-center justify-center space-x-3">
-                  <span>Send Inquiry</span>
+                <button disabled={isSubmitting} className="w-full bg-primary text-surface py-5 text-xs uppercase tracking-[0.2em] font-bold hover:bg-accent disabled:opacity-60 transition-all flex items-center justify-center space-x-3">
+                  <span>{isSubmitting ? "Sending…" : "Send Inquiry"}</span>
                   {Send ? <Send size={14} /> : null}
                 </button>
-              </form>
+              </form>}
             </div>
           </div>
         </div>
